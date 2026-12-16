@@ -1,0 +1,11 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "epd_demo.c"
+        "assets/epd_demo_images.c"
+    INCLUDE_DIRS
+        "."
+        "assets"
+    PRIV_REQUIRES
+        epd_gdey0426t82
+)

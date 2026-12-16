@@ -1,0 +1,91 @@
+menu "GDEY0426T82 E-Paper Demo"
+
+    comment "Wiring (ESP32-C3 GPIO numbers)"
+
+    config GDEY0426T82_SCLK_GPIO
+        int "EPD SPI SCLK GPIO"
+        range 0 21
+        default 6
+        help
+            ESP32-C3 GPIO connected to the e-paper SCLK pin.
+            GPIO6 is the FSPI IO_MUX clock pin. Do not select a pin that
+            conflicts with the USB-Serial-JTAG or UART console in use.
+
+    config GDEY0426T82_MOSI_GPIO
+        int "EPD SPI MOSI GPIO"
+        range 0 21
+        default 7
+        help
+            ESP32-C3 GPIO connected to the e-paper SDI/SDA (MOSI) pin.
+            GPIO7 is the FSPI IO_MUX data-out pin.
+
+    config GDEY0426T82_CS_GPIO
+        int "EPD CS GPIO"
+        range 0 21
+        default 10
+        help
+            ESP32-C3 GPIO connected to the e-paper CS pin. The pin is driven
+            by software exactly like the vendor demo (one CS pulse per byte).
+
+    config GDEY0426T82_DC_GPIO
+        int "EPD DC GPIO"
+        range 0 21
+        default 4
+        help
+            ESP32-C3 GPIO connected to the e-paper DC pin.
+            Low = command, high = data.
+
+    config GDEY0426T82_RST_GPIO
+        int "EPD RES/RST GPIO"
+        range 0 21
+        default 3
+        help
+            ESP32-C3 GPIO connected to the e-paper RES/RST pin (active low).
+
+    config GDEY0426T82_BUSY_GPIO
+        int "EPD BUSY GPIO"
+        range 0 21
+        default 5
+        help
+            ESP32-C3 GPIO connected to the e-paper BUSY pin. This input is
+            high while the panel is busy and low when it is ready.
+
+    comment "SPI and timing"
+
+    config GDEY0426T82_SPI_CLOCK_HZ
+        int "EPD SPI clock frequency (Hz)"
+        range 100000 20000000
+        default 10000000
+        help
+            SPI clock frequency. The vendor demo uses 10 MHz, SPI mode 0,
+            MSB first. Keep 10 MHz unless the wiring and panel have been
+            validated at another frequency.
+
+    config GDEY0426T82_BUSY_TIMEOUT_MS
+        int "EPD BUSY timeout (ms)"
+        range 1000 120000
+        default 30000
+        help
+            Maximum time to wait for the BUSY pin to go low before an error
+            is returned. The original demo waits forever; a timeout prevents
+            the demo task from hanging when the panel is not connected.
+
+    comment "Optional demo sections (disabled by default)"
+
+    config GDEY0426T82_DEMO_PARTIAL_FULLSCREEN
+        bool "Enable optional full-screen partial-refresh demo"
+        default n
+        help
+            After the default demo, also show the three full-screen images
+            through the partial-refresh path (equivalent to the vendor's
+            `#if 0` EPD_Dis_PartAll block).
+
+    config GDEY0426T82_DEMO_ROTATED_180
+        bool "Enable optional 180-degree rotated full-refresh demo"
+        default n
+        help
+            After the default demo, additionally run a full refresh with the
+            data-entry direction reversed (equivalent to the vendor's
+            `#if 0` EPD_HW_Init_180 block).
+
+endmenu

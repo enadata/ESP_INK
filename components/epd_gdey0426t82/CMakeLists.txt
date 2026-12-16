@@ -1,0 +1,9 @@
+idf_component_register(
+    SRCS
+        "src/epd_bus.c"
+        "src/epd_gdey0426t82.c"
+    INCLUDE_DIRS
+        "include"
+    PRIV_REQUIRES
+        driver
+)

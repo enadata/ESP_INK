@@ -1,0 +1,42 @@
+# Target and application configuration for the GDEY0426T82 ESP-IDF demo.
+# These defaults apply when sdkconfig is created (e.g. `idf.py set-target
+# esp32c3` or a fresh `idf.py build` after deleting sdkconfig).
+
+# ESP32-C3 is also what lets a fresh `idf.py build` pick the right target
+# without running `idf.py set-target` first.
+CONFIG_IDF_TARGET="esp32c3"
+
+# ESP32-C3, 160 MHz CPU
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_160=y
+
+# 4 MB flash (ESP32-C3-DevKitM-1 / ESP32-C3-WROOM-02-N4 class modules).
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+
+# The demo bitmaps live in flash. Use an explicit 4 MB layout with a 3 MB
+# factory app partition so the demo has headroom for optional demo blocks.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# 1 ms FreeRTOS tick so the original millisecond delays are represented
+# accurately (the BUSY polling loop yields one tick at a time).
+CONFIG_FREERTOS_HZ=1000
+
+# Main task runs the complete demo sequence.
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# Keep the binary compact; this is a static demo application.
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+
+# INFO-level progress logs over the default UART console.
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_LOG_DEFAULT_LEVEL=3
+
+# Default e-paper wiring and timing (also selectable via `idf.py menuconfig`):
+CONFIG_GDEY0426T82_SCLK_GPIO=6
+CONFIG_GDEY0426T82_MOSI_GPIO=7
+CONFIG_GDEY0426T82_CS_GPIO=10
+CONFIG_GDEY0426T82_DC_GPIO=4
+CONFIG_GDEY0426T82_RST_GPIO=3
+CONFIG_GDEY0426T82_BUSY_GPIO=5
+CONFIG_GDEY0426T82_SPI_CLOCK_HZ=10000000
+CONFIG_GDEY0426T82_BUSY_TIMEOUT_MS=30000
