@@ -22,6 +22,8 @@
 
 ## 软件架构
 
+下面描述的是当前 demo 的实际分层。当前仓库代码仍是 ESP32-C3 demo；改用 ESP32-S3 后的目标文档（原生 EPUB/TXT、书内图片显示、TTF/OTF 动态字体与实时切换）已拆分为[需求文档](docs/requirements.md)、[设计文档](docs/design.md)和 [API 文档](docs/api/README.md)，总入口见 [docs/README.md](docs/README.md)。
+
 ```text
 app_main (main/main.c)
    │  板级配置：从 Kconfig 读取 GPIO / SPI 参数
